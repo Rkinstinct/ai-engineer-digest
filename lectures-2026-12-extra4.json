@@ -1,0 +1,35 @@
+[
+ {
+  "id": "_uyN-ie7L9g",
+  "title": "Machine Trust — CJ Avilla, Anthropic",
+  "speaker": "CJ Avilla",
+  "org": "Anthropic",
+  "published_est": "2026-12-06",
+  "age_when_added": "estimated, up to a few days; date unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=_uyN-ie7L9g",
+  "transcript": "complete (auto captions via web_fetch, about 25 KB, ends with the speaker's thanks; ASR errors present, e.g. 'cloud managed agents' for Claude Managed Agents, 'Fable 5.2', 'Opus 55', 'Open Shell', author names written phonetically)",
+  "added": "2026-12-06",
+  "summary_he": {
+   "tldr": "סי ג'יי אבילה מ-Anthropic טוען שמפקחים על סוכנים לא יצליח להתרחב, ושצריך לבנות 'אמון' בסוכנים בארבע שכבות: המודל, גבולות, צפייה ותגובה, כשהצפייה והתגובה מזינות חזרה את הגבולות. הוא מציג דוגמה מעשית עם Claude Managed Agents ו-Open Shell של NVIDIA.",
+   "points": [
+    "הגדרת אמון: הוא מצטט הגדרה ארגונית שלפיה אמון הוא נכונות להיות פגיע ולפעול גם בלי יכולת לפקח ולשלוט. ב-50 שנות תוכנה לא היה צורך באמון כי אפשר היה לוודא (קוד דטרמיניסטי וסקירה), אבל סקירת כל PR וכל פלט של סוכן כבר לא מתרחבת. המטרה לדבריו היא לצמצם את הפער בין מה שאפשר לאמת לבין מה שהסוכנים עושים.",
+    "רקע היסטורי: הוא מביא מחקר סוציולוגי (Zucker, 1986) על מעבר ממקורות אמון אישיים וקבוצתיים למוסדות שנוצרו בין 1840 ל-1920, כמו תארים וביטוח, ומציע שגם לסוכנים נבנה מבנים כאלה (כמו מבקרים ורשויות רישוי לבעלי מקצוע).",
+    "שכבה 1, המודל: לפי שלושה גורמי אמון (יכולת, נדיבות ויושרה) הוא מפרק את אמון המודל ליכולת (שהיא 'מסוננת' ולא אחידה), יישור (alignment, שמגן למשל מפני prompt injection) ו-safeguards נגד שימוש לרעה, כולל אמצעים נגד distillation.",
+    "שכבה 2, גבולות: מכוונים ל'אמון מתאים ולא גדול יותר'. פחות מדי אמון והסוכן לא יתחיל לעבוד, יותר מדי והוא עלול לחרוג. הוא מזכיר שבפלטפורמה אפשר לשמור מפתחות API ב-vault ולהזריק אותם בנקודת היציאה (egress), להשתמש ב-MCP tunnels ובסביבות sandbox עצמאיות. הרעיון המרכזי שלו: policy בסיס, תקרה (ceiling) שחתומה על ידי אדם, ו-policy לכל session שמתרחב עד התקרה ומצטמק חזרה לבסיס כשלא בשימוש. ה-policy הוא קובץ YAML שמגדיר דומיינים, נתיבים, שיטות HTTP וקובצי הרצה. הוא מציין דוגמת reference עם Open Shell של NVIDIA.",
+    "שכבה 3, צפייה: הוא טוען שבקשת אישור מהמשתמש לכל פעולה לא עובדת, ושעדיף auto mode או אישור אוטומטי. הוא מתאר בדיקות online (probes ו-classifiers בצד הספק) ובדיקות offline, כולל inference hooks ב-Claude Enterprise (webhook לפני כל בקשה, למשל כדי לחסום מספרי אשראי), בדיקת sessions בדיעבד מול policy, ו-OTel לפי תקני Gen AI. הוא מזכיר שדוגמאות אלה זמינות בקודי QR, שלא נכללו בכרטיס.",
+    "שכבה 4, תגובה: צריך להגביל את רדיוס הפגיעה. מפתח משותף ורשת פתוחה מאפשרים לתקלה להתפשט. חשוב להיות מסוגלים להפסיק את כל הסוכנים, לבטל מפתחות, ולהוריד את התקרה (למשל לחתום policy שחותך את כל הגישה לרשת). הוא אומר שאפשר להפסיק flows מרובי סוכנים ולהמשיך מאותה נקודה, ושיש skill של Claude API לבדיקת sessions של managed agents.",
+    "סיכום: לדבריו כדאי לבנות תוכנה שנערכת למודלים הבאים, ועכשיו חשוב לבנות מערכות אמינות כברירת מחדל. כל טענות המוצר הן של דובר שעובד ב-Anthropic ולא נבדקו."
+   ],
+   "audience": "מהנדסי פלטפורמה, אבטחה ו-AI שמפעילים סוכנים בסביבות מוסדרות ורוצים מסגרת לחשיבה על גבולות, ניטור ותגובה. נדרשת היכרות בסיסית עם sandboxes, MCP ו-policies.",
+   "tags": [
+    "agent trust",
+    "agent security",
+    "Claude Managed Agents",
+    "policy",
+    "observability",
+    "Anthropic"
+   ]
+  }
+ }
+]
