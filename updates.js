@@ -1,6 +1,6 @@
 /* Supplemental transcript-based cards. Existing cards remain in the HTML. */
 (async function () {
-  const files = ['lectures-2026-11-extra.json', 'lectures-2026-11-extra2.json'];
+  const files = ['lectures-2026-11-extra.json', 'lectures-2026-11-extra2.json', 'lectures-2026-12-extra.json'];
   const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
   const label = d => {const [y,m,day]=d.split('-'); return `${Number(day)} ב${months[Number(m)-1]} ${y}`;};
@@ -21,7 +21,7 @@
     }
     if(!sections.has(d))sections.set(d,{section,cards:[]});
     const s=x.summary_he, a=document.createElement('article');a.className='lec';a.id='v'+x.id;
-    a.innerHTML=`<h3>${escape(x.title)}</h3><p class="meta">${escape(x.speaker)}${x.org?' · '+escape(x.org):''} · ${Math.floor(x.duration_sec/60)}:${String(x.duration_sec%60).padStart(2,'0')} דקות</p><p><strong>בקצרה:</strong> ${escape(s.tldr)}</p><ul>${s.points.map(p=>'<li>'+escape(p)+'</li>').join('')}</ul><p class="aud"><strong>למי זה מתאים:</strong> ${escape(s.audience)}</p><div class="tags">${s.tags.map(t=>'<span>'+escape(t)+'</span>').join('')}</div><a class="src" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}" rel="noopener" target="_blank">צפייה בהרצאה ביוטיוב ←</a>`;
+    a.innerHTML=`<h3>${escape(x.title)}</h3><p class="meta">${escape(x.speaker)}${x.org?' · '+escape(x.org):''}${x.duration_sec==null?'':' · '+Math.floor(x.duration_sec/60)+':'+String(x.duration_sec%60).padStart(2,'0')+' דקות'}</p><p><strong>בקצרה:</strong> ${escape(s.tldr)}</p><ul>${s.points.map(p=>'<li>'+escape(p)+'</li>').join('')}</ul><p class="aud"><strong>למי זה מתאים:</strong> ${escape(s.audience)}</p><div class="tags">${s.tags.map(t=>'<span>'+escape(t)+'</span>').join('')}</div><a class="src" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}" rel="noopener" target="_blank">צפייה בהרצאה ביוטיוב ←</a>`;
     sections.get(d).cards.push(a);
   }
   for(const {section,cards} of sections.values())section.querySelector('.daytitle').after(...cards);
