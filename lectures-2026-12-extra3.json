@@ -1,0 +1,37 @@
+[
+ {
+  "id": "u-Gy1PQ4dYw",
+  "title": "Inference Engineering for Coding Agents — Philip Kiely, Baseten",
+  "speaker": "Philip Kiely",
+  "org": "Baseten",
+  "published_est": "2026-12-06",
+  "age_when_added": "estimated, up to a few days; date unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw",
+  "transcript": "complete (auto captions via web_fetch, about 23 KB, ends with the speaker's thanks; ASR errors present, e.g. model names written as 'Opus 55', 'GLM 53 Flash', 'D Spark/D Spoke', 'Quilt Image')",
+  "added": "2026-12-06",
+  "summary_he": {
+   "tldr": "פיליפ קיילי מ-Baseten עובר על כמה נושאים של inference לסוכני קוד: router שבוחר בין שני מודלים, ניהול KV cache עם session affinity ל-subagents, ולמה אופטימיזציה של kernel בודד לא בהכרח מאיצה מודל שלם. המסקנה שלו: להסתכל על המערכת כולה ולא על רכיב אחד.",
+   "points": [
+    "רקע: הוא אומר שתחום ה-inference זז מהר, ושנושאים מהרצאתו מיוני-יולי כבר התיישנו (למשל D Flash הוחלף לדבריו ב-D Spark). הכותרות של ההרצאה: routing, speculation, ניהול KV cache, סוכנים ל-inference ואופטימיזציית kernels.",
+    "Router: לפני שמשקיעים באופטימיזציה כדאי לוודא שמשתמשים במודל הנכון. ברוב ה-routers של סוכני קוד יש שניים או שלושה מודלים. קשה להעריך מראש כמה קשה משימה, גם למודלים. הציון שהוא מתאר הוא הסתברות להצלחה פחות עלות, כשהעלות נמדדת למשימה ולא רק למיליון tokens, כי מודל זול שמשתמש בפי 10 יותר tokens לא חוסך.",
+    "אימון ה-router: נאספו traces מ-benchmarks ציבוריים (מעל 90% מבחינות הנדסת תוכנה כמו SWE-bench), אחרי ניקוי. כל משימה הורצה ארבע פעמים עם המודל החזק ושמונה עם המודל הזול כדי להפחית רעש בתוויות וברעש הבחירה. הוא משווה ל-router אקראי (הטלת מטבע) ומראה ש-router צריך לנצח אותו בצורה מובהקת.",
+    "אותות: embedding של הוראות המשימה (למשל Qwen 3 embedding או Embedding Gemma) עם ראשי חיזוי נפרדים להצלחה ולעלות, וניתוב לפי היחס ביניהם. עוד אות חזק לדבריו: ה-activations הפנימיים של המודל הזול, שמהם מנבאים כמה צעדים התשובה תדרוש. בהרצת ה-benchmark של Baseten הוא מציג router בעלות נמוכה ב-72% עם ירידה של פחות מנקודה באיכות, ועיכוב של עד 429 מילישניות ב-P95. המספרים הם של Baseten על ה-benchmark שלה, והוא מדגיש שהעיקר הוא התהליך ולא ה-router הספציפי.",
+    "אזהרה לשיחות רב-תוריות: גם בקשה קלה שנייה עלולה להיות עדיפה על המודל היקר, כי ה-KV cache וההקשר כבר טעונים אצלו.",
+    "Session affinity: סוכני קוד שולחים header עם מזהה session שעוזר לספק ה-inference להתאים prefix cache. לגבי subagent, החלטה אם להשאיר את אותו session ID או לפתוח חדש תלויה ב-compaction: אם ה-subagent יעשה הרבה צעדים על ההקשר המכווץ, זה משתלם למרות חישוב מחדש של tokens; אם הוא עושה תור אחד או קצר, עדיף לא לכווץ ולשמור על אותו header. הוא גם מעביר המלצה של ראש המחקר שלהם: לתת למודלים לבצע compaction בעצמם ולא בתהליך דטרמיניסטי של ה-harness.",
+    "Speculation: הוא מדלג עליה מחוסר זמן ואומר בקצרה ש-D Spark טוב, שכדאי להגביל את נתוני האימון של ה-speculator לקוד, ושלהשלמת קוד או תיקון קוד אפשר אולי להסתפק ב-n-grams.",
+    "Kernels בפרודקשן: kernel מהיר יותר ב-benchmark לא הופך מודל למהיר יותר, כי התצורה הטובה תלויה בעומס (גודל batch ותנועה), יש overhead אחר, ושילוב kernel חדש ב-vLLM, SGLang או TensorRT-LLM אינו טריוויאלי. המסגרת שלהם בוחנת קודם את המודל כולו (profiling של איפה הזמן הולך) ורק אחר כך kernels קריטיים, עם בדיקות נכונות וביצועים ומנגנון למידה מניסיונות שהצליחו ושנכשלו.",
+    "טכניקות שעוזרות: kernel fusion (פחות launches ופחות הלוך-חזור לזיכרון, בעיקר ב-decode), programmatic dependent launch (חפיפה בין kernels כך ש-B מתחיל כשהנתונים שלו מוכנים), וצמצום ה-host loop באמצעות קיבוץ launches לגרפים. כדוגמה הם הריצו את המסגרת על מודלי יצירת תמונות (שם לדבריו יש יותר מקום לשיפור מאשר ב-LLMs), וטוענים לשיפורי ביצועים שהוצעו ויושמו כולם על ידי המסגרת האגנטית. הוא לא נתן כאן מספרים."
+   ],
+   "audience": "מהנדסי inference ו-platform שמפעילים סוכני קוד, וצוותים שבוחנים routing בין מודלים או תמחור לפי משימה. נדרשת היכרות עם KV cache, prefix caching ו-kernels.",
+   "tags": [
+    "inference",
+    "coding agents",
+    "routing",
+    "KV cache",
+    "kernels",
+    "Baseten"
+   ]
+  }
+ }
+]
