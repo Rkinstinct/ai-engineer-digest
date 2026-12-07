@@ -1,0 +1,34 @@
+[
+ {
+  "id": "AnUH-wLTizU",
+  "title": "I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind",
+  "speaker": "Philipp Schmid",
+  "org": "Google DeepMind",
+  "published_est": "2026-12-07",
+  "age_when_added": "estimated, up to a few days; date unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=AnUH-wLTizU",
+  "transcript": "complete (auto captions via web_fetch, about 14 KB, ends with the speaker's thanks and applause; ASR errors are heavy, especially model and product names such as 'Gemini 4 Carbon', 'Argon', 'Gemini Decision(s) API', 'Chef', 'Gemini 3.5 Flash', 'Pi harness', 'rip crap' for ripgrep)",
+  "added": "2026-12-07",
+  "summary_he": {
+   "tldr": "פיליפ שמיד מ-Google DeepMind מתאר ניסוי חצי-שנתי שבו הוא בונה מחדש harness לסוכן קוד, והפעם עם כלי אחד בלבד, Bash. לדבריו הציונים נשארים דומים, אבל המשימות זולות פי כמעט 2 ופחות tokens, והוא מסיק שמודלים טובים 'אוכלים' את ה-harness.",
+   "points": [
+    "פתיחה: הוא מונה השקות של DeepMind מהחצי שנה האחרונה (בתמלול: מודל בשם Gemini 4 'Carbon' ו-Gemini 'Decisions' API עם מודל Decision one). המספרים שהוא מציין על ה-API (עד 1,000 שאלות בבקשה, עיכוב של 150 עד 250 מילישניות, 10 סנט למיליון tokens) ושמות המודלים עוותו בתמלול ולא נבדקו. הוא מציין גם שבתמלול המודל הוא מספר אחד ב-Cursor bench וב-benchmark של Perplexity, וזו טענה של הדובר.",
+    "איך מודלים לומדים עבודה סוכנית: ב-post training יש משימה, מודל, כלים, סביבת חישוב ו-verifier, והמודל מקבל ציון ומתעדכן, בלי שאומרים לו אילו כלים להשתמש. לדוגמה, עם כלים ייעודיים לקבצים (read, edit) משימה נדרשת לכ-10 תורות וכ-10 פעמים יותר tokens, לעומת שני תורות עם סקריפט bash אחד, לדבריו.",
+    "הניסוי: כל כחצי שנה הוא בונה harness מאפס. הוא סוקר את המעבר מ-workflows קבועים (בפברואר לפני כשנתיים), לסוכנים עם הרבה כלים קטנים, לסוכני קוד עם 10 עד 20 כלים וכללים רבים ב-system prompt, ועכשיו לסוכן עם כלי אחד: Bash בתת-shell נקי עם command, תיאור לתצוגה ופרמטר async שמעביר תהליך ארוך לרקע ומחזיר file handle ללוגים. הסוכן יכול להפעיל את עצמו דרך Bash, ולכן אין צורך בכלי subagent, וכלי תכנון וזיכרון מוחלפים במערכת הקבצים. הוא הוסיף כלי view media כדי שהמודל יראה תמונות.",
+    "תוצאות: על סט של כ-350 משימות משלו (קוד, עבודת ידע ופקודות terminal) עם ארבעה harnesses, הציונים כמעט זהים (הוא הריץ כל משימה פעם אחת ולכן ייתכן רעש). אבל במספר ה-tokens והעלות למשימה, ה-harness של Bash בלבד זול בכמעט פי 2, עם יותר cache hits. מדד שמסתכל רק על ציון לא היה מראה את זה.",
+    "הדגמות (מוקלטות, ב-Pi): עם מודל ישן יותר (בתמלול Gemini 3.5 Flash) אין הבדל בין כלים מובנים ל-Bash בלבד. עם המודל החדש, Bash בלבד דורש פחות קריאות, כי המודל כותב סקריפט Python אחד שמבצע את כל העריכות, וחיפוש עם ripgrep במקום קריאת קבצים. הוא מציין 2.2 עד 3.7 פקודות בכל קריאת Bash במודל החדש לעומת 1.3 עד 1.8 במודל הישן, ועד פי 3 פחות tokens. הנתונים הם של הדובר ולא נבדקו.",
+    "מסקנות: מודלים ימשיכו 'לאכול' את ה-harness, ו-2027 תעסוק יותר בכמה tokens נדרשים למשימה, ולכן כדאי למדוד יעילות tokens ולא רק דיוק. הוא צופה אולי חזרה ל'code mode' (כתיבת TypeScript או Python במקום Bash) ול-MCP עם פלט מובנה, שגם מקל על אבטחה כי קשה להבין קריאות bash. ההמלצה: למחוק את הקוד שלך לפני שהמודל עושה זאת, לתת למודל מחשב ולא ארגז כלים, ובכל מודל חדש לנסות להסיר את כל ה-harness ולתת כלי אחד. ההרצאה נסגרת בהצעה של קרדיטים חינם דרך קוד QR, והיא לא נכללה בכרטיס."
+   ],
+   "audience": "מהנדסים שבונים harness לסוכני קוד ומחליטים כמה כלים ו-system prompt לתת למודל. כדאי לדעת שהשמות והמספרים של מוצרי Google בכרטיס מבוססים על תמלול אוטומטי מעוות.",
+   "tags": [
+    "agent harness",
+    "coding agents",
+    "Bash",
+    "token efficiency",
+    "tool design",
+    "Google DeepMind"
+   ]
+  }
+ }
+]
