@@ -1,0 +1,37 @@
+[
+ {
+  "id": "8y9S9nh60zQ",
+  "title": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
+  "speaker": "Philipp Schmid",
+  "org": "Google DeepMind",
+  "published_est": "2026-12-09",
+  "age_when_added": "estimated, up to a day; date unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ",
+  "transcript": "complete (auto captions via web_fetch, about 29 KB, ends with the speaker handing over to his colleague; ASR errors present, e.g. 'Carbon'/'Gemini 4 Carbon' for a Gemini model codename, colleague name 'Thor' phonetic, 'off/github/callback' for oauth callback)",
+  "added": "2026-12-09",
+  "summary_he": {
+   "tldr": "פיליפ שמיד מצוות Gemini API מציג את Gemini Managed Agents, שירות חדש שמריץ סוכנים מרוחקים על ה-harness של Antigravity דרך קריאת API אחת, עם sandbox מנוהל, טעינת skills ו-system instructions, והחלק המעניין: credentials API ששומר טוקנים מחוץ לסביבת הסוכן באמצעות egress proxy. זהו סשן hands-on של מוצר של גוגל בוועידה, וכל טענות המוצר הן של הדובר. הכרטיס מבוסס תמליל בלבד, ללא הורדת הווידאו.",
+   "points": [
+    "מה זה: לדבריו זו גרסת ה-remote agents של ה-Gemini API. שולחים בקשה אחת ל-interactions API, מקבלים sandbox מרוחק (Ubuntu עם 16GB RAM, לפי תשובתו בשאלות) והלולאה הסוכנית רצה בצד השרת בין הסביבה למודל עד שהעבודה נגמרת. למודל יש גישה מובנית ל-Google Search, code execution וכלי קבצים, ויש compaction אוטומטי כשהקונטקסט מתמלא.",
+    "הפרדת state: הוא מדגיש הפרדה בין conversation state (לכל interaction) לבין machine state (הסביבה), כי סביבה יכולה להיות משותפת לכמה סוכנים או sub-agents. הבקשה הראשונה מחזירה environment ID שאפשר להשתמש בו שוב בבקשות מאוחרות יותר או מקריאות אחרות, ויש environments API להורדת artifacts אחרי הריצה.",
+    "skills וקונפיגורציה: אפשר ליצור סוכן משלך עם ID, model, system instruction וכלים, ולהעלות תיקיית .agents עם AGENTS.md ו-skills בדיוק כמו בסביבה המקומית; הסביבה המרוחקת טוענת אותם אותו דבר. הוא מזהיר ש-AGENTS.md נכנס לכל בקשה, אז לשים לב מה שמים שם.",
+    "credentials API: הבעיה שהוא פותר היא שאסור לשים טוקנים אמיתיים בסביבת הסוכן (prompt injection יכול לבקש את משתני הסביבה). הפתרון שלהם: מגדירים credential עם allowlist של דומיינים, הסוכן מקבל משתנה סביבה עם טוקן דמה, וה-egress proxy מחליף אותו בטוקן האמיתי רק בקריאות לדומיינים המורשים. כך אפשר גם לעשות רוטציה בלי לגעת בסוכן, והערך ניתן לכתיבה בלבד: יוצרים, משתמשים, מוחקים, אבל אי אפשר לקרוא או לעדכן אותו.",
+    "הדמו: סוכן סקירת PR עם שילוב GitHub: המשתמש מתחבר עם GitHub OAuth, הטוקן נשמר דרך credentials API, והסוכן קורא ל-GitHub MCP server בלי שהטוקן נחשף למודל. הוא מודה שאין כרגע מנגנון broker מובנה לשירותים אחרים ושאת ה-OAuth עצמו צריך לבנות לבד, ושאין שירות agent identity.",
+    "מה שאין עוד, לפי תשובותיו לקהל: אין טרייסים מובנים ב-AI Studio ל-managed agents (ה-stream חושף את כל הצעדים ואפשר לחבר LangSmith), סביבה היא תמיד instance אחד בלי scale out אופקי (לסקיילינג יוצרים סביבות חדשות מ-scaffold משותף), ובמהלך ה-preview המחשוב של ה-sandbox חינם ומשלמים רק על טוקנים של המודל.",
+    "הסשן כולל קודי QR לקבלת קרדיטים ל-API וקידום של מודל 'Gemini 4 Carbon' (שם כפי שנשמע בתמליל). אלה חומרי קידום של גוגל ולא נכללים בכרטיס.",
+    "מעשי: הרעיון המרכזי ניתן להעתקה גם בלי גוגל. ראשית, אל תיתן לסוכן טוקנים אמיתיים בתוך הסביבה: שים proxy יוצא שמחזיק את הטוקן האמיתי ומחליף ערך דמה בו רק לדומיינים ברשימת היתר, כך שהזרקת prompt שמבקשת 'תדפיס את משתני הסביבה' לא מדליפה כלום, ורוטציה לא דורשת לגעת בסוכן. שנית, להפריד state של סביבה (קבצים, יכול להיות משותף לכמה סוכנים) מ-state של שיחה, ולשמור environment ID לשימוש חוזר. שלישית, אותם skills ו-AGENTS.md מקומיים יכולים לעבוד גם בסוכן מרוחק אם טוענים את אותה תיקיית .agents, עם זהירות כי AGENTS.md נכנס לכל בקשה. ולבסוף, לתכנן שסביבה היא instance אחד: לסקיילינג בונים תבנית scaffold משותפת ויוצרים ממנה סביבה חדשה לכל בקשה."
+   ],
+   "audience": "מפתחים שבונים סוכנים מרוחקים ב-production וצריכים לחבר אותם לשירותים חיצוניים עם credentials בצורה מאובטחת. רלוונטי גם למי שלא ב-GCP בזכות דפוס ה-egress proxy.",
+   "tags": [
+    "Gemini Managed Agents",
+    "remote agents",
+    "credentials",
+    "egress proxy",
+    "MCP",
+    "Google DeepMind"
+   ]
+  },
+  "caveats": "כרטיס מבוסס תמליל בלבד: הורדת הווידאו חסומה (yt-dlp נחסם על ידי YouTube), ולכן הסיכום והנקודה המעשית נכתבו מהתמליל המלא ולא מצפייה. הדובר עובד בצוות Gemini API ומקדם מוצר של גוגל; טענות המוצר, המחירים והתוכניות העתידיות הן שלו ולא נבדקו."
+ }
+]
