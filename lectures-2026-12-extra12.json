@@ -1,0 +1,36 @@
+[
+ {
+  "id": "c3Zw3I_aowU",
+  "title": "Building a Safe Software Factory — Andrew Finch, Sonar",
+  "speaker": "Andrew Finch",
+  "org": "Sonar",
+  "published_est": "2026-12-10",
+  "age_when_added": "estimated from the channel page's relative age (about 1 hour old when added); exact time unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU",
+  "transcript": "complete (official machine-generated transcript from the organizer's session page at ai.engineer, about 31 KB, ends with the speaker's thanks and applause; timestamps reference the Day livestream recording ZZ19zhYnDKY; ASR errors present, e.g. the product name rendered 'guitar' for Sonar's AI code review product and the CEO's first name rendered 'Tar')",
+  "added": "2026-12-10",
+  "summary_he": {
+   "tldr": "אנדרו פינץ', מפתח בכיר ב-Sonar, מציע מסגרת ל'מפעל תוכנה בטוח': ארבע לולאות אימות מסביב ל-SDLC - בדיקות PR, אימות אחרי דיפלוי, תחזוקה מתמשכת ולולאת ידע - כדי שאפשר יהיה לסמוך על מה שסוכני הקוד מייצרים. מסר המפתח: 'המפעל רץ עמום, לא חשוך' - הבני אדם נשארים בלולאה במקומות שבהם המומחיות שלהם קריטית. הדובר עובד על מוצר סקירת הקוד של Sonar, וכל טענות היכולות הן שלו. הכרטיס מבוסס תמליל בלבד, ללא הורדת הווידאו.",
+   "points": [
+    "הרקע: 'מפעל תוכנה' הוא מצב שבו כל שלב ב-SDLC מקבל אוטומציה של AI - הצוואר עבר מהכתיבה עצמה לסקירה, ומערכות AI כבר מטפלות בסקירת קוד, ניטור דיפלויים, שליטת rollout וטריאז' של תקלות. השאלה היא איך מכניסים מספיק שכבות אימות כדי לסמוך על התוצר. הוא מצטט את מנכ'ל Sonar (בתמליל 'Tar', שם עלול להיות מעוות ב-ASR): 'קוד הוא שפע, ביטחון הוא לא'. הגישה שלהם היא defense in depth דרך הוספת לולאות, והוא מפרט ארבע.",
+    "לולאה 1 - בדיקות ה-PR: מעבר לבדיקות וסקירה רגילה, אפשר להרחיב את הבדיקה לכל PR: סקירת AI וניתוח סטטי, ולידציה פונקציונלית (האם ה-PR באמת עונה על הטיקט), כללי קונבנציות של הצוות, ידע שנצבר מתיעוד החברה, מסקירות קוד ומתקלות קודמות, בדיקות cross-repo (האם משהו ישבור ריפו אחר), ניתוח cross-PR (קונפליקט עם PRים פתוחים), סקירת אבטחה (פרצות, סודות, תלויות), בדיקות end-to-end בדפדפן, והערכת סיכון עם blast radius שמסווג נמוך/בינוני/גבוה.",
+    "שער המיזוג: לדבריו צריך לנעול את ההחלטה על ראיות, לא רק על 'הטסטים עברו' - ממצאי הסקירה, תוצאות שערי האיכות, פרצות ורמת הסיכון נשמרים על ה-PR ונבדקים מול קריטריונים שהצוות מגדיר. צוותים שעושים את זה טוב לדבריו מדלגים מ-merge-blocking אוטומטי ל-auto-approve ואף automerge לשינויים בסיכון נמוך, וכך משחררים זמן סקירה אנושי לשינויים המסוכנים.",
+    "לולאה 2 - אימות אחרי דיפלוי: לדבריו בתחילת דרכה. מערכות AI קוראות לוגים, traces ומדדים בפרודקשן ובודקות שהקוד מתנהג כצפוי; 'agentic rollout' שבו סוכן מחליט להרחיב rollout, לגלגל אחורה או לכבות feature flag; וניטור תקלות עם AI שעוזר ב-root cause ותיקון.",
+    "לולאה 3 - תחזוקה: סריקה מתוזמנת ומתמשכת של כל הקודבייס עם אותן בדיקות של ה-PR, ופתיחת PR תיקון אוטומטית כשנמצאה בעיה. זה תופס מה ש-PR בודד לא יכול: כלל חדש או פרצה חדשה שפורסמו אחרי שהקוד מוזג, וסחף איטי של כפילות ומורכבות שמצטברים לאורך זמן.",
+    "לולאה 4 - ידע: איסוף ידע החברה - תיעוד, מפרטי מוצר, החלטות עסקיות, ומה שנלמד מסקירות קוד ומתקלות קודמות - אצירה (curation) והזנה שלו לכל הלולאות והסוכנים האחרים. לדבריו סוכני קוד עם הידע הזה מצליחים יותר כבר בפעם הראשונה, ויש פחות סבבי סקירה.",
+    "התפקיד האנושי: 'המפעל רץ עמום, לא חשוך'. לדבריו בני אדם עדיין מבצעים ביקורת על קוד מסוכן, מאמתים את הראיות ושדברים עובדים כצפוי, מטפלים בחריגים כמו rollbacks ואירועים, סוקרים ארכיטקטורה (סוכנים עדיין לא טובים בזה, לטעמו), ומספקים את ה'למה' - כוונת המוצר, הטרייד-אופים וההחלטות העסקיות - בנוסף לבניית המפעל עצמו.",
+    "מעשי: להתחיל מלולאה 1 כי תפיסה שם הכי זולה: להגדיר קריטריוני merge מבוססי-ראיות שמתועדים על ה-PR עצמו, להוסיף הערכת סיכון שמנתבת PRים קטנים ל-auto-approve ומפנה זמן סקירה אנושי לשינויים גדולים, ולבדוק גם cross-repo ו-cross-PR לפני מיזוג. במקביל להקים סריקה מתוזמנת של הקודבייס כדי לתפוס פרצות וסחף שנוצרו אחרי המיזוג, ולפתוח קובץ ידע מאוצר שמוזן לסוכני הקוד - זה מקטין את מספר סבבי התיקון לדבריו."
+   ],
+   "audience": "מהנדסי תוכנה ומובילי הנדסה שבונים צינורות פיתוח עם סוכני קוד, צוותי DevEx ו-QA, וכל מי שצריך להחליט כמה אוטומציה לאפשר ב-review וב-merge.",
+   "tags": [
+    "software-factory",
+    "ai-code-review",
+    "ci-cd",
+    "agents",
+    "quality-gates"
+   ]
+  },
+  "caveats": "Per the user's Dec 8 standing instruction the card should also draw on the downloaded video. The video file was not obtained (yt-dlp bot-blocked), so this card is transcript-based. The transcript is the organizer's official machine-generated transcript from the ai.engineer session page; its timestamps reference the Day livestream recording (ZZ19zhYnDKY), while the card links the standalone upload. ASR errors: the product name rendered 'guitar' is presumably Sonar's AI code review product; the CEO quoted as 'Tar'. All capability and practice claims are the speaker's; he works on Sonar's AI code review product."
+ }
+]
