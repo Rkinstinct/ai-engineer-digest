@@ -1,0 +1,36 @@
+[
+ {
+  "id": "4P4T9fvAsmA",
+  "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa",
+  "speaker": "Jeffrey Pinner",
+  "org": "Exa",
+  "published_est": "2026-12-10",
+  "age_when_added": "estimated from the channel page's relative age (about 1 hour old when added); exact time unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA",
+  "transcript": "complete (official machine-generated transcript from the organizer's session page at ai.engineer, about 22 KB, ends with the speaker's thanks; timestamps reference the Day livestream recording y9JtCCZP2MQ; ASR errors present, e.g. the company name rendered 'Exo' once)",
+  "added": "2026-12-10",
+  "summary_he": {
+   "tldr": "ג'ף פינר, CTO של Exa (חיפוש-ווב לסוכנים), טוען שזיכרון פרמטרי לא מספיק לסוכנים: במדד Atlas של החברה סוכנים בלי חיפוש הגיעו ל-9% בלבד, ושילוב של הבנה סמנטית, ידע מורחב ותשובות מחולצות העלה ל-56% בעלות נמוכה יותר לדבריו. זו הרצאת וונדור: הבנצ'מרק, המספרים והמסקנות כולם של Exa, והם גם המוכרים של שירות החיפוש. הכרטיס מבוסס תמליל בלבד, ללא הורדת הווידאו.",
+   "points": [
+    "למה סוכנים צריכים חיפוש: לדבריו מודלי חזית מפגרים ב-4-8 חודשים אחרי הידע העדכני (חודשיים-חמישה מ-cutoff להשקה ועוד חודשים למודל הבא), והעולם ממשיך להשתנות - ספריות, APIs, מחירים, רגולציה ופסיקות. בנוסף, נתוני האימון הם פיסה מהידע: המודלים הגדולים מאומנים על כ-50 טריליון טוקנים לעומת כ-3,100 טריליון בווב כולו וכ-510 טריליון בווב המאונדקס. כל המספרים של הדובר.",
+    "הסקייל של חיפוש-סוכנים: לדבריו Exa גדלה מ-12.5 מיליון בקשות בחודש לפני שנתיים לכ-1.3 מיליאר באוקטובר האחרון (פי 100). הוא גם מצטט שהצ'אט של OpenAI מטפל בכחמישית מנפח החיפושים של גוגל ושסוכנים מהווים כמחצית מתעבורת הווב - טענות של הדובר, לא אומתו.",
+    "איך מודדים: Exa בנתה את Atlas, בנצ'מרק שבו סוכן צריך למצוא ישויות שמקיימות תנאי, להעשיר אותן במידע, ומקבל ניקוד רק על שורות נכונות במלואן מול מפתח תשובות. בלי גישה לרשת (זיכרון פרמטרי בלבד) הסוכנים הגיעו לכ-9%, וההצלחה צונחת ככל שהעובדה חדשה יותר.",
+    "סוכנים לא מחפשים כמו בני אדם: אדם מקליד בערך 3 מילים בגוגל; ב-Exa החיפוש הממוצע הוא כ-12 מילים ו-10% מהשאילתות באורך 17+ מילים, עם אילוצים של גרסאות, תאריכים ומקומות שדירוג מילות-מפתח לא תוכנן לטפל בהם. דוגמה מהשירות: שאילתת משפט מלאה עם תנאים החזירה תוצאות שלא ענו על הכוונה.",
+    "שתי בעיות נוספות: רוב המידע הבעל-ערך (חדשות, נתוני אנשים, פיננסים, מחקר) יושב מאחורי פייוול ולא נסרק; ויעילות - 10 חיפושים כפול 5 עמודים ב-HTML גולמי זה כ-860 אלף טוקנים לעיבוד. בדוגמה שלו על פרס נובל לסוללות ליתיום, הקטע הרלוונטי הוא כ-500 תווים מתוך אלפים - פי 16 טוקנים כשקוראים את העמוד המלא. חיפוש מילות-מפתח העלה את Atlas לכ-28% בלבד.",
+    "הגישה של Exa (טענות וונדור): סריקה, חילוץ סמנטי, embedding ואינדוקס בווקטורים - עד מיליון עמודים בשנייה וכ-3 דקות מסריקה לאינדקס; שילוב נתונים קנייניים בשותפות וגרף-ידע מאחורי API אחד; והחזרת תשובות מחולצות 'צפופות-טוקנים' במקום הפניה לעמודים. על Atlas לדבריו: מ-9% ל-56% (פי 5~6) עם כ-28% פחות עלות בזכות החילוץ.",
+    "המסקנה שלו: יכולות ההיגיון של מודלי החזית יחסית קבועות, ושיפור משמעותי בביצועי סוכנים מגיע מהרחבת ה-harness עם גישה למשמעות הסמנטית של הרשת. שימו לב שהמסגרת כולה משרתת גם את המוצר של החברה.",
+    "מעשי: לבנות מדד קשיח משלכם בסגנון golden-answer שמחייב שורה נכונה במלואה לפני שמסתמכים על retrieval של סוכן; לצפות לשאילתות ארוכות ועמוסות-אילוצים ולבחור retrieval שמבין כוונה ולא מילות מפתח; להחזיר לסוכן קטעים מחולצים ולא HTML גולמי (חיסכון של פי 16 בטוקנים בדוגמה שלו); ולזכור שמודל בלי גישה לרשת מפגר בחודשים אחרי העולם, במיוחד לקוד, מחירים ורגולציה."
+   ],
+   "audience": "בוני סוכנים ו-RAG, צוותי פלטפורמת AI, וכל מי שצריך להחליט איך לחבר סוכן לידע עדכני מהרשת.",
+   "tags": [
+    "agents",
+    "web-search",
+    "retrieval",
+    "benchmarks",
+    "rag"
+   ]
+  },
+  "caveats": "Per the user's Dec 8 standing instruction the card should also draw on the downloaded video. The video file was not obtained (yt-dlp bot-blocked), so this card is transcript-based. The transcript is the organizer's official machine-generated transcript from the ai.engineer session page; its timestamps reference the Day livestream recording (y9JtCCZP2MQ), while the card links the standalone upload. ASR errors: the company name is once rendered 'Exo'. This is a vendor talk: the Atlas benchmark is Exa's own, and all numbers (request volumes, benchmark scores, cost savings, market claims about ChatGPT and agent traffic) are the speaker's and unverified."
+ }
+]
