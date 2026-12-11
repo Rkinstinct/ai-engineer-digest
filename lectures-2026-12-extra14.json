@@ -1,0 +1,35 @@
+[
+ {
+  "id": "dhlpFrzDyoU",
+  "title": "Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro",
+  "speaker": "Doug Clauson",
+  "org": "Kiro (Amazon/AWS)",
+  "published_est": "2026-12-11",
+  "age_when_added": "estimated from the channel page's relative age (about 1 hour old when added); exact time unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU",
+  "transcript": "complete (official machine-generated transcript from the organizer's session page at ai.engineer, about 47 KB, ends with the speaker's thanks; timestamps reference the Day livestream recording y9JtCCZP2MQ; ASR errors present, e.g. 'Kuro Crew'/'MeshClaw'/'KuroKribit' for Kiro product names and 'Clausen' for the speaker)",
+  "added": "2026-12-11",
+  "summary_he": {
+   "tldr": "דאג קלאוסון, מנהל מוצר בצוות Kiro של אמזון, מספר איך צוות קטן ממזג אלפי PRים בשבוע: חמש תחנות מהסתכלות-בודדת ועד אורקסטרטור שמפקח על סוכנים, ושיעורים על בדיקות, סקירות ומינוף. כל המספרים (4.5x חציוני, 16,500 PRים, 50+ סשנים למפתח) הם טענות של אמזון על המוצר שלה, לא אומתו. הכרטיס מבוסס תמליל בלבד, ללא הורדת הווידאו.",
+   "points": [
+    "הבעיה: רוב הצוותים רואים 10-20% שיפור בלבד כי הם 'מדביקים' AI על תהליך קיים ומכווצים רק את שלב יצירת הקוד. במחקר פנימי של אמזון מיוני, צוותים ששינו את אופן העבודה הגיעו לפי דבריו ל-4.5x חציוני במהירות פיתוח מנורמלת מול הבסיס ההיסטורי שלהם, וחלקם מעל 10x.",
+    "הקשר: Kiro Crew הוא פרויקט קוד פתוח להרצת סוכני Kiro במקביל, שנולד פנימית באמזון ושוחרר ב-4 באוגוסט. לדבריו הצוות מיזג כ-16,500 PRים מאז, מעל 3,000 בשבוע האחרון, כשכ-10% מהם פיצ'רים והשאר בדיקות, תיקוני paper cut ובאגים. המדד שהוא מציג כחשוב הוא לא PRים אלא כמה סשנים מפתח אחד מפעיל במקביל.",
+    "חמש התחנות: (1) סשן אחד לאדם, (2) סשנים מקבילים - נתקע ב-2-3 כי האדם הוא לולאת המשוב והצוואר, (3) זיכרון ותזמונים (סשן חדש מכיר קונבנציות, עבודה נורית אוטומטית) ומעבר להרצה מרוחקת כי תזמון עובד רק כשהמחשב דולק - נתקע ב-10-20, (4) 'פס ייצור' בדמות pipeline - הגיע ל-30-40 אבל עבודה לא-סטנדרטית תקעה את הקו והאדם שחרר פקקים, (5) 'Ultra Mode' (בתצוגת מפתחים, מאחורי feature flag): סוכן-מעל שמגדיר יעד, מתחיל עבודה, צופה בבעיות ומשחרר תקיעות - 50+ סשנים למפתח לדבריו. הקיר הבא שהוא רואה: אורקסטרטורים שעובדים עם אורקסטרטורים, וממשל וגדרות סביב זה.",
+    "שיעור 1 - לבדוק הכל: הביטחון שלהם לשחרר מגיע מהבדיקות, לא מקריאת הקוד; איכות היא בעיית בדיקות, וכ-20% מהזמן מושקע בבדיקות. שיעור 2 - סקירות: סוכן הסקירה הראשון ניסה לתקן כל הערה ונכנס ללולאה אינסופית של הערות חדשות; הפתרון - טריאז' לחוסם/לא-חוסם (שבירת בילד חוסמת, שם משתנה לא), 'שער מהיר' שבודק מבנה בסיסי לפני הסקירות, ושישה סוקרים: שני סוקרי קוד ממשפחות מודלים שונות (Anthropic, OpenAI או open-weight) כדי לכסות פערי אימון, סקירת מבנה (האם השינוי בצורה הנכונה, למשל שימוש ב-cache קיים), סקירת first-principles (האם זה פותר את הבעיה האמיתית), סקירת UX (למשל האם הודעת שגיאה מובנת לאדם) ואבטחה. לכל סוקר קול אדום/ירוק אחד; הכל ירוק - מיזוג, אחרת skill מסודר בריפו מנסה לפתור.",
+    "שיעור 3 - האחריות היא על רישום הסקירה, לא על הקוד: האם התהליך רץ כמצופה והתוצאות טובות; אם לא, מתקנים את תהליך הסקירה. שיעור 4 - סוכנים צריכים גם להחסיר: תפקיד ייעודי שמלמד לגרוע קוד ולא רק להוסיף, ואותו עקרון ברודמפ כי 'לומר כן' הפך זול ועלול לאבד את צורת המוצר. שיעור 5 - המיזוג הוא לא הסוף: שער שחרור שבו סוכן מוריד את הריפו, מתקין ומריץ זרימות ליבה, ובדיקות אבטחה תמידיות - שעתי מול הנחיות, יומי מול AppSec, וסוכן pen-test רץ תמיד.",
+    "המסקנה שלו: הסוכן היה מספיק מהיר מזמן; מה שמונע שיפור הוא איך שאנחנו עובדים - קשב אנושי כצוואר בקבוק, מחשב נייד סגור, pipeline נוקשה, סקירות אינסופיות ולולאה שרק מוסיפה. הוא מדגיש שזה תהליך מתמשך ומה שעובד להם לא בהכרח מתאים לכולם. ההרצאה מסתיימת בקידום סדנת Kiro Crew וניסיון חינם - קידום מכירות של המוצר, הושמט מהכרטיס.",
+    "מעשי: כדי להעלות קצב עם סוכנים - להפסיק להיות לולאת המשוב (זיכרון לקונבנציות, תזמונים והרצה מרוחקת תמיד-פעילה), לטפל בסקירות בטריאז' חוסם/לא-חוסם עם שער מהיר לפני סקירה מלאה, לתת לשני מודלים ממשפחות שונות לסקור את אותו קוד כדי לתפוס פערי אימון, ולהוסיף שער שחרור שמריץ את המערכת אחרי מיזוג. ולזכור שאמזון מודדת הצלחה בסשנים-במקביל-למפתח ולא במספר PRים."
+   ],
+   "audience": "מובילי צוותי פיתוח ומהנדסים שרוצים להריץ סוכני קוד במקביל בקנה מידה, ומי שבונה 'מפעל תוכנה' ארגוני.",
+   "tags": [
+    "agents",
+    "software-factory",
+    "kiro",
+    "code-review",
+    "testing"
+   ]
+  },
+  "caveats": "Per the user's Dec 8 standing instruction the card should also draw on the downloaded video. The video file was not obtained (yt-dlp bot-blocked), so this card is transcript-based. The transcript is the organizer's official machine-generated transcript from the ai.engineer session page; its timestamps reference the Day livestream recording (y9JtCCZP2MQ), while the card links the standalone upload. ASR errors: product names garbled ('Kuro Crew', 'MeshClaw', 'KuroKribit', 'CreoCure' all refer to Kiro products) and the speaker's surname rendered 'Clausen'. This is a vendor talk: all numbers (4.5x median productivity, 16,500 PRs, 3,000+/week, 50+ sessions per developer, 20% time on testing) are Amazon's own unverified claims about its product. The QR-code workshop signup and free-trial promotion were omitted per the no-promo rule."
+ }
+]
