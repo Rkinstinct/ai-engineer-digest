@@ -1,0 +1,39 @@
+[
+ {
+  "id": "PEkRWqhBbl4",
+  "title": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
+  "speaker": "Luke Alvoeiro",
+  "org": "Factory",
+  "published_est": "2026-12-12",
+  "age_when_added": "estimated from the channel page's relative age (about 1 hour old when added); exact time unverified (yt-dlp metadata bot-blocked)",
+  "duration_sec": null,
+  "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4",
+  "transcript": "complete (official machine-generated transcript from the organizer's session page at ai.engineer, about 44 KB, ends with the speaker's thanks and applause; timestamps reference the Day livestream recording ZZ19zhYnDKY; ASR errors present, e.g. 'workshops' once for workstreams, 'poll requests' for pull requests, 'hell climbing' for hill climbing)",
+  "added": "2026-12-12",
+  "summary_he": {
+   "tldr": "לוק אלבואירו מ-Factory (הסוכן Droid) טוען שהצוותים שמפיקים הכי הרבה מסוכני קוד לא מוסרים הכי הרבה עבודה ביום הראשון אלא מעלים אוטונומיה בהדרגה, checkpoint אחד בכל פעם. הוא מציג את המעבר מ-Missions ל-workstreams - יעד מתמשך עם צוות סוכנים, טריאז' אוטומטי של אותות, רמות אוטונומיה L1-L4, ושער אימות ברמת פלטפורמה - עם מדד 'regret-free merge rate' כתנאי לאוטומציה מלאה. הרצאת וונדור: כל המספרים (99% מה-PRים בסוף שבוע אחד, 52% מהעבודה, 53 PRים בשבוע ל-workstream) הם של Factory. הכרטיס מבוסס תמליל בלבד, ללא הורדת הווידאו.",
+   "points": [
+    "המסגרת: 'מפעל תוכנה' אצלם הוא מערכת 24/7 שלוקחת 'אותות' (signals - התראת Sentry, רעיון בסלאק, CI נופל) והופכת אותם לשינויים מאומתים, כשהתהליך סטנדרטי והתוצר לא. בניגוד לדימוי של 'מפעל חשוך', לדבריו המפעלים הטובים בנויים סביב אנשים: בני אדם מחליטים מה חשוב וכמה לסמוך על הסוכנים לאורך זמן, והסוכנים 'מרוויחים' את האוטונומיה שלהם.",
+    "למה Missions לא הספיק: המוצר המרובה-סוכנים הראשון שלהם תכנן הכל מראש ורץ ימים-שבועות, אבל הניח תכנון מוקדם מלא בלי אינטראקציה באמצע; הוספת adversarial review בכל אבן-דרך ניפחה משימה מ-60 פיצ'רים ל-200+ עם חשבון טוקנים תואם; והקונטקסט נשאר אצל אדם אחד ולא עבר לצוות. המודל המנטלי שהוביל לשינוי: ארגון עם עשרות-מאות סוכנים מתמודד עם בעיות שמערכות הפעלה פתרו - תזמון עבודה, הרצה מקבילה בטוחה ושיתוף state.",
+    "ה-harness: 'programmatic tool calling' (code mode) - במקום לקרוא כלי, לחכות למודל ולקרוא שוב, המודל כותב תכנית קטנה שמריצה את כל הכלים בבת אחת ומדפיסה רק מה שרלוונטי. הדוגמה שלו: העברת 150 טיקטים ב-Linear - 30 בקשות inference וכמיליון טוקנים בדרך הרגילה מול כ-60 אלף טוקנים כתכנית אחת. הוא גם טוען ש-Droid כיום איכותי יותר בעלות נמוכה יותר מכל סוכן קוד אחר - טענת וונדור.",
+    "סביבות ותזמור: 'environments' הם הגדרות sandbox מורכבות (ריפויים, כלים, תלויות) עם מישור-בקרה אחד, שרצות בתוך ה-VPC של הלקוח על המחשוב שכבר קיים - המחשוב 'מתחבר' כמו שהמודל מתחבר. את תזמור העבודה ניסו קודם כגרף DAG נוקשה והוא נכשל (יקר, לא הכליל). במקומו workstream: יעד מתמשך עם צוות סוכנים, זהות, סביבה וזיכרון. workstream חדש רץ כמוך ובהרשאות שלך; כשהוא גדל, מעבירים אותו ל-service account שהארגון שולט בו.",
+    "האורקסטרטור כסקדיולר: הוראות קצרות - delegate first, לכל סוכן תחום בעלות, משימות מנותבות לבעל התחום. הוא לומד הרגלים: מגלה שבאגים מגיעים משני ערוצי סלאק, מקים intake ו-listener טריאז' שכל 30 דקות שואב דיווחים, מסיר כפילויות מול טיקטים קיימים והתראות Sentry, ושוקל מול מטרת ה-workstream; הפלט הוא spec שהאדם סוקר לפני שכתוב קוד, ואותו worker פותח PR ומלווה אותו עד merge-ready.",
+    "רמות אוטונומיה: ב-L1 ה-workstream עוצר לאישור אנושי ב-spec, ב-PR ולפני merge; ב-L4 automerge כברירת מחדל. הבעלים קובע את הרמה, והביטחון להעלות אותה מגיע מצפייה בעבודה - שינויים מוצעים מדויקים ו-PRים שמתמזגים באיכות עקבית הם הסימן לעבור ל-checkpoint הבא.",
+    "זיכרון משותף: מערכת קבצים משותפת ל-workstream - סוכנים שומרים זיכרון ומגרסאים skills, מושכים יוזמה קונטקסט חסר (למשל מנתחים PRים והערות של אחרים לתוך הזיכרון), וכותבים ממצאים לתיקייה משותפת שהאורקסטרטור ממזג - כך שום סוכן לא מתחיל קר.",
+    "שער אימות: כל PR עובר סקירת קוד, סקירת אבטחה ו-QA מול preview חי; 'שופט סיכון' מחליט אם לאשר - מקבל את ה-diff המדויק, מוריד את הענף ובונה ובודק, וקורא את ה-policy שלו מענף ה-main כך שהשינוי עצמו לא יכול לשכתב את הכללים שהוא נשפט לפיהם. מעבר לזה, סוכן שבועי כורה הערות-סקירה שהופעלו לתוך הנחיות סקירה, וסוכנים יומיים מנתחים reverts, hot fixes ושגיאות Sentry חדשות ומקשרים אותן ל-PRים שגרמו להם.",
+    "המדד המרכזי: 'regret-free merge rate' - אחוז השינויים שמתמזגים ולא דורשים revert או תיקון המשך, נמדד ל-PRים של סוכן ושל אדם זה לצד זה. הבר למעבר ל-L4 לדבריו: כששינויי AI שוברים פחות משינויי אדם - אותו עקרון שבו מכוניות אוטונומיות יצאו לכביש רק כשהתרסקו פחות מנהגים.",
+    "מספרים מהשטח (טענות Factory): בסוף שבוע אחד באוקטובר נשלחו כ-800 PRים לענף הפיתוח, Droid כתב 99% מהם וסקר את כולם; 52% מה-PRים כיום מגיעים מ-workstreams (בתמליל 'workshops' - עיוות ASR), חלקם באוטונומיה מלאה; workstream לדיווחי באגים מסלאק ממזג 53 PRים בשבוע ו-flaky-test workstream כ-40. המסקנה שלו: המהנדסים הופכים ל'רגולטורים' של המערכת - בוחרים אותות, יעדים ורמות אוטונומיה.",
+    "מעשי: השאלה המכרעת לדבריו היא 'האם אתה יכול למנות ולעקוב אחרי האותות שלך'. לרשום את האותות שכבר קיימים (באגים בסלאק, CI נופל, דילוגים על טיקטים), לבחור את זה שבוזבז עליו הכי הרבה זמן, ולהתחיל אותו ברמת L1 עם שער אימות לפני שמאפשרים מיזוג אוטומטי. בחירת המדד מראש (regret-free merges) היא מה שמאפשר להעלות רמות בביטחון במקום להמר על אמון ביום הראשון."
+   ],
+   "audience": "מובילי הנדסה וארכיטקטי פלטפורמת סוכנים שמתכננים הפעלה מקבילה של סוכני קוד, וכל מי שצריך מסגרת להעלאת אוטונומיה בהדרגה.",
+   "tags": [
+    "agents",
+    "software-factory",
+    "autonomy",
+    "orchestration",
+    "vendor-talk"
+   ]
+  },
+  "caveats": "Per the user's Dec 8 standing instruction the card should also draw on the downloaded video. The video file was not obtained (yt-dlp bot-blocked), so this card is transcript-based. The transcript is the organizer's official machine-generated transcript from the ai.engineer session page; its timestamps reference the Day livestream recording (ZZ19zhYnDKY), while the card links the standalone upload. ASR errors: 'workshops' once for workstreams, 'poll requests' for pull requests, 'hell climbing' for hill climbing. This is a vendor talk: all numbers and quality/cost claims (99% of 800 PRs, 52% from workstreams, 53 and 40 PRs/week, Droid being higher quality at lower cost than every other coding agent) are Factory's own unverified claims."
+ }
+]
